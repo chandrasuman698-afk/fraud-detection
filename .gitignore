@@ -1,0 +1,6 @@
+creditcard.csv
+fraud-env/
+*.webm
+*.deb
+__pycache__/
+.ipynb_checkpoints/
