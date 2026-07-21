@@ -1,0 +1,424 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 1 item
+
+../tests/test_outputs.py F                                               [100%]
+
+=================================== FAILURES ===================================
+____________________ test_visible_and_hidden_mle_tests_pass ____________________
+
+    def test_visible_and_hidden_mle_tests_pass():
+        exit_code = pytest.main(
+            [
+                "/app/tests/test_mle.py",
+                "/tests/test_hidden_censored.py",
+                "-q",
+            ]
+        )
+>       assert exit_code == 0
+E       assert <ExitCode.TESTS_FAILED: 1> == 0
+
+/tests/test_outputs.py:12: AssertionError
+----------------------------- Captured stdout call -----------------------------
+...............................................FFFFFF                    [100%]
+=================================== FAILURES ===================================
+______________ test_censored_zero_regression_mine_pumps_low_shape ______________
+
+>   ???
+
+/home/chandra/Downloads/dynamo-a8ee482-debugging-and-repair-main/task/environment/data/tests/test_mle.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_failure = array([  0.  ,   0.19,   0.33,   0.71,   1.82,   4.5 ,   9.4 ,  17.8 ,
+        41.5 ,  88.  , 133.  ])
+censored = array([ True, False, False, False, False, False, False,  True, False,
+        True, False])
+
+    def fit_weibull_mle(
+        time_to_failure: np.ndarray,
+        censored: np.ndarray,
+        *,
+        initial_beta: float | None = None,
+        initial_eta: float | None = None,
+        max_iter: int = 500,
+    ) -> WeibullMLE:
+        """Estimate Weibull shape ``beta`` and scale ``eta`` by MLE.
+    
+        ``censored`` is True for right-censored observations and False for observed
+        failures. Parameters are optimized in log-space to enforce positivity.
+        """
+    
+        x, c = _validate_inputs(time_to_failure, censored)
+    
+        if initial_beta is None or initial_eta is None:
+            theta0 = _initial_guess(x, c)
+            if initial_beta is not None:
+                theta0[0] = np.log(initial_beta)
+            if initial_eta is not None:
+                theta0[1] = np.log(initial_eta)
+        else:
+            theta0 = np.log([initial_beta, initial_eta])
+    
+        if not np.all(np.isfinite(theta0)):
+            raise ValueError("initial parameters must be finite")
+    
+        result = minimize(
+            _negative_log_likelihood,
+            theta0,
+            args=(x, c),
+            jac=_negative_gradient,
+            method="BFGS",
+            options={"maxiter": max_iter, "gtol": 1e-7},
+        )
+    
+        if not (
+            np.all(np.isfinite(result.x))
+            and np.isfinite(result.fun)
+            and np.all(np.isfinite(result.jac))
+        ):
+>           raise OptimizationConvergeError(f"Weibull MLE failed to converge: {result.message}")
+E           mine_rel_calc.mle.OptimizationConvergeError: Weibull MLE failed to converge: NaN result encountered.
+
+mine_rel_calc/mle.py:146: OptimizationConvergeError
+_____________ test_censored_zero_regression_haul_trucks_low_shape ______________
+
+>   ???
+
+/home/chandra/Downloads/dynamo-a8ee482-debugging-and-repair-main/task/environment/data/tests/test_mle.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_failure = array([0.00e+00, 5.00e-02, 1.40e-01, 2.60e-01, 6.10e-01, 1.40e+00,
+       3.80e+00, 8.60e+00, 1.90e+01, 4.70e+01, 1.09e+02, 2.11e+02])
+censored = array([ True, False, False, False, False, False, False, False,  True,
+       False,  True, False])
+
+    def fit_weibull_mle(
+        time_to_failure: np.ndarray,
+        censored: np.ndarray,
+        *,
+        initial_beta: float | None = None,
+        initial_eta: float | None = None,
+        max_iter: int = 500,
+    ) -> WeibullMLE:
+        """Estimate Weibull shape ``beta`` and scale ``eta`` by MLE.
+    
+        ``censored`` is True for right-censored observations and False for observed
+        failures. Parameters are optimized in log-space to enforce positivity.
+        """
+    
+        x, c = _validate_inputs(time_to_failure, censored)
+    
+        if initial_beta is None or initial_eta is None:
+            theta0 = _initial_guess(x, c)
+            if initial_beta is not None:
+                theta0[0] = np.log(initial_beta)
+            if initial_eta is not None:
+                theta0[1] = np.log(initial_eta)
+        else:
+            theta0 = np.log([initial_beta, initial_eta])
+    
+        if not np.all(np.isfinite(theta0)):
+            raise ValueError("initial parameters must be finite")
+    
+        result = minimize(
+            _negative_log_likelihood,
+            theta0,
+            args=(x, c),
+            jac=_negative_gradient,
+            method="BFGS",
+            options={"maxiter": max_iter, "gtol": 1e-7},
+        )
+    
+        if not (
+            np.all(np.isfinite(result.x))
+            and np.isfinite(result.fun)
+            and np.all(np.isfinite(result.jac))
+        ):
+>           raise OptimizationConvergeError(f"Weibull MLE failed to converge: {result.message}")
+E           mine_rel_calc.mle.OptimizationConvergeError: Weibull MLE failed to converge: NaN result encountered.
+
+mine_rel_calc/mle.py:146: OptimizationConvergeError
+_______________ test_censored_zero_regression_conveyor_low_shape _______________
+
+>   ???
+
+/home/chandra/Downloads/dynamo-a8ee482-debugging-and-repair-main/task/environment/data/tests/test_mle.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_failure = array([0.0e+00, 8.0e-02, 2.2e-01, 5.7e-01, 1.1e+00, 2.9e+00, 6.7e+00,
+       1.5e+01, 3.4e+01, 7.7e+01, 1.6e+02])
+censored = array([ True, False, False, False, False,  True, False, False,  True,
+       False, False])
+
+    def fit_weibull_mle(
+        time_to_failure: np.ndarray,
+        censored: np.ndarray,
+        *,
+        initial_beta: float | None = None,
+        initial_eta: float | None = None,
+        max_iter: int = 500,
+    ) -> WeibullMLE:
+        """Estimate Weibull shape ``beta`` and scale ``eta`` by MLE.
+    
+        ``censored`` is True for right-censored observations and False for observed
+        failures. Parameters are optimized in log-space to enforce positivity.
+        """
+    
+        x, c = _validate_inputs(time_to_failure, censored)
+    
+        if initial_beta is None or initial_eta is None:
+            theta0 = _initial_guess(x, c)
+            if initial_beta is not None:
+                theta0[0] = np.log(initial_beta)
+            if initial_eta is not None:
+                theta0[1] = np.log(initial_eta)
+        else:
+            theta0 = np.log([initial_beta, initial_eta])
+    
+        if not np.all(np.isfinite(theta0)):
+            raise ValueError("initial parameters must be finite")
+    
+        result = minimize(
+            _negative_log_likelihood,
+            theta0,
+            args=(x, c),
+            jac=_negative_gradient,
+            method="BFGS",
+            options={"maxiter": max_iter, "gtol": 1e-7},
+        )
+    
+        if not (
+            np.all(np.isfinite(result.x))
+            and np.isfinite(result.fun)
+            and np.all(np.isfinite(result.jac))
+        ):
+>           raise OptimizationConvergeError(f"Weibull MLE failed to converge: {result.message}")
+E           mine_rel_calc.mle.OptimizationConvergeError: Weibull MLE failed to converge: NaN result encountered.
+
+mine_rel_calc/mle.py:146: OptimizationConvergeError
+______________ test_hidden_zero_censored_crusher_startup_profile _______________
+
+    def test_hidden_zero_censored_crusher_startup_profile():
+        x = np.array([0.0, 0.11, 0.29, 0.46, 0.95, 2.1, 5.6, 13.7, 28.0, 64.0, 142.0, 305.0])
+        censored = np.array([True, False, False, False, True, False, False, False, True, False, True, False])
+    
+>       fit = fit_weibull_mle(x, censored, initial_beta=0.52, initial_eta=11.0)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_hidden_censored.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_failure = array([0.00e+00, 1.10e-01, 2.90e-01, 4.60e-01, 9.50e-01, 2.10e+00,
+       5.60e+00, 1.37e+01, 2.80e+01, 6.40e+01, 1.42e+02, 3.05e+02])
+censored = array([ True, False, False, False,  True, False, False, False,  True,
+       False,  True, False])
+
+    def fit_weibull_mle(
+        time_to_failure: np.ndarray,
+        censored: np.ndarray,
+        *,
+        initial_beta: float | None = None,
+        initial_eta: float | None = None,
+        max_iter: int = 500,
+    ) -> WeibullMLE:
+        """Estimate Weibull shape ``beta`` and scale ``eta`` by MLE.
+    
+        ``censored`` is True for right-censored observations and False for observed
+        failures. Parameters are optimized in log-space to enforce positivity.
+        """
+    
+        x, c = _validate_inputs(time_to_failure, censored)
+    
+        if initial_beta is None or initial_eta is None:
+            theta0 = _initial_guess(x, c)
+            if initial_beta is not None:
+                theta0[0] = np.log(initial_beta)
+            if initial_eta is not None:
+                theta0[1] = np.log(initial_eta)
+        else:
+            theta0 = np.log([initial_beta, initial_eta])
+    
+        if not np.all(np.isfinite(theta0)):
+            raise ValueError("initial parameters must be finite")
+    
+        result = minimize(
+            _negative_log_likelihood,
+            theta0,
+            args=(x, c),
+            jac=_negative_gradient,
+            method="BFGS",
+            options={"maxiter": max_iter, "gtol": 1e-7},
+        )
+    
+        if not (
+            np.all(np.isfinite(result.x))
+            and np.isfinite(result.fun)
+            and np.all(np.isfinite(result.jac))
+        ):
+>           raise OptimizationConvergeError(f"Weibull MLE failed to converge: {result.message}")
+E           mine_rel_calc.mle.OptimizationConvergeError: Weibull MLE failed to converge: NaN result encountered.
+
+mine_rel_calc/mle.py:146: OptimizationConvergeError
+______________ test_hidden_zero_censored_dewatering_fleet_profile ______________
+
+    def test_hidden_zero_censored_dewatering_fleet_profile():
+        x = np.array([0.0, 0.04, 0.09, 0.18, 0.39, 0.84, 1.9, 4.6, 11.2, 27.5, 68.0, 151.0])
+        censored = np.array([True, False, False, False, False, False, True, False, False, True, False, False])
+    
+>       fit = fit_weibull_mle(x, censored, initial_beta=0.43, initial_eta=5.0)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_hidden_censored.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_failure = array([0.00e+00, 4.00e-02, 9.00e-02, 1.80e-01, 3.90e-01, 8.40e-01,
+       1.90e+00, 4.60e+00, 1.12e+01, 2.75e+01, 6.80e+01, 1.51e+02])
+censored = array([ True, False, False, False, False, False,  True, False, False,
+        True, False, False])
+
+    def fit_weibull_mle(
+        time_to_failure: np.ndarray,
+        censored: np.ndarray,
+        *,
+        initial_beta: float | None = None,
+        initial_eta: float | None = None,
+        max_iter: int = 500,
+    ) -> WeibullMLE:
+        """Estimate Weibull shape ``beta`` and scale ``eta`` by MLE.
+    
+        ``censored`` is True for right-censored observations and False for observed
+        failures. Parameters are optimized in log-space to enforce positivity.
+        """
+    
+        x, c = _validate_inputs(time_to_failure, censored)
+    
+        if initial_beta is None or initial_eta is None:
+            theta0 = _initial_guess(x, c)
+            if initial_beta is not None:
+                theta0[0] = np.log(initial_beta)
+            if initial_eta is not None:
+                theta0[1] = np.log(initial_eta)
+        else:
+            theta0 = np.log([initial_beta, initial_eta])
+    
+        if not np.all(np.isfinite(theta0)):
+            raise ValueError("initial parameters must be finite")
+    
+        result = minimize(
+            _negative_log_likelihood,
+            theta0,
+            args=(x, c),
+            jac=_negative_gradient,
+            method="BFGS",
+            options={"maxiter": max_iter, "gtol": 1e-7},
+        )
+    
+        if not (
+            np.all(np.isfinite(result.x))
+            and np.isfinite(result.fun)
+            and np.all(np.isfinite(result.jac))
+        ):
+>           raise OptimizationConvergeError(f"Weibull MLE failed to converge: {result.message}")
+E           mine_rel_calc.mle.OptimizationConvergeError: Weibull MLE failed to converge: NaN result encountered.
+
+mine_rel_calc/mle.py:146: OptimizationConvergeError
+________________ test_hidden_zero_censored_drill_string_profile ________________
+
+    def test_hidden_zero_censored_drill_string_profile():
+        x = np.array([0.0, 0.16, 0.37, 0.74, 1.6, 3.4, 7.2, 16.8, 39.5, 91.0, 205.0])
+        censored = np.array([True, False, False, True, False, False, False, True, False, True, False])
+    
+>       fit = fit_weibull_mle(x, censored, initial_beta=0.58, initial_eta=14.0)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_hidden_censored.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+time_to_failure = array([0.00e+00, 1.60e-01, 3.70e-01, 7.40e-01, 1.60e+00, 3.40e+00,
+       7.20e+00, 1.68e+01, 3.95e+01, 9.10e+01, 2.05e+02])
+censored = array([ True, False, False,  True, False, False, False,  True, False,
+        True, False])
+
+    def fit_weibull_mle(
+        time_to_failure: np.ndarray,
+        censored: np.ndarray,
+        *,
+        initial_beta: float | None = None,
+        initial_eta: float | None = None,
+        max_iter: int = 500,
+    ) -> WeibullMLE:
+        """Estimate Weibull shape ``beta`` and scale ``eta`` by MLE.
+    
+        ``censored`` is True for right-censored observations and False for observed
+        failures. Parameters are optimized in log-space to enforce positivity.
+        """
+    
+        x, c = _validate_inputs(time_to_failure, censored)
+    
+        if initial_beta is None or initial_eta is None:
+            theta0 = _initial_guess(x, c)
+            if initial_beta is not None:
+                theta0[0] = np.log(initial_beta)
+            if initial_eta is not None:
+                theta0[1] = np.log(initial_eta)
+        else:
+            theta0 = np.log([initial_beta, initial_eta])
+    
+        if not np.all(np.isfinite(theta0)):
+            raise ValueError("initial parameters must be finite")
+    
+        result = minimize(
+            _negative_log_likelihood,
+            theta0,
+            args=(x, c),
+            jac=_negative_gradient,
+            method="BFGS",
+            options={"maxiter": max_iter, "gtol": 1e-7},
+        )
+    
+        if not (
+            np.all(np.isfinite(result.x))
+            and np.isfinite(result.fun)
+            and np.all(np.isfinite(result.jac))
+        ):
+>           raise OptimizationConvergeError(f"Weibull MLE failed to converge: {result.message}")
+E           mine_rel_calc.mle.OptimizationConvergeError: Weibull MLE failed to converge: NaN result encountered.
+
+mine_rel_calc/mle.py:146: OptimizationConvergeError
+=============================== warnings summary ===============================
+app/tests/test_mle.py::test_vectorized_mle_converges_for_regular_data[25]
+  /app/mine_rel_calc/mle.py:88: RuntimeWarning: overflow encountered in scalar power
+    z = x_beta / (eta**beta)
+
+app/tests/test_mle.py::test_censored_zero_regression_mine_pumps_low_shape
+app/tests/test_mle.py::test_censored_zero_regression_haul_trucks_low_shape
+app/tests/test_mle.py::test_censored_zero_regression_conveyor_low_shape
+tests/test_hidden_censored.py::test_hidden_zero_censored_crusher_startup_profile
+tests/test_hidden_censored.py::test_hidden_zero_censored_dewatering_fleet_profile
+tests/test_hidden_censored.py::test_hidden_zero_censored_drill_string_profile
+  /app/mine_rel_calc/mle.py:87: RuntimeWarning: divide by zero encountered in power
+    x_beta = x * x ** (beta - 1.0)
+
+app/tests/test_mle.py::test_censored_zero_regression_mine_pumps_low_shape
+app/tests/test_mle.py::test_censored_zero_regression_haul_trucks_low_shape
+app/tests/test_mle.py::test_censored_zero_regression_conveyor_low_shape
+tests/test_hidden_censored.py::test_hidden_zero_censored_crusher_startup_profile
+tests/test_hidden_censored.py::test_hidden_zero_censored_dewatering_fleet_profile
+tests/test_hidden_censored.py::test_hidden_zero_censored_drill_string_profile
+  /app/mine_rel_calc/mle.py:87: RuntimeWarning: invalid value encountered in multiply
+    x_beta = x * x ** (beta - 1.0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_mle.py::test_censored_zero_regression_mine_pumps_low_shape
+FAILED tests/test_mle.py::test_censored_zero_regression_haul_trucks_low_shape
+FAILED tests/test_mle.py::test_censored_zero_regression_conveyor_low_shape - ...
+FAILED ../tests/test_hidden_censored.py::test_hidden_zero_censored_crusher_startup_profile
+FAILED ../tests/test_hidden_censored.py::test_hidden_zero_censored_dewatering_fleet_profile
+FAILED ../tests/test_hidden_censored.py::test_hidden_zero_censored_drill_string_profile
+6 failed, 47 passed, 13 warnings in 0.72s
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_visible_and_hidden_mle_tests_pass - ass...
+============================== 1 failed in 0.79s ===============================

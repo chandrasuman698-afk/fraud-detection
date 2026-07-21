@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784640921.0813582,
+            "stop": 1784640921.8737888
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_visible_and_hidden_mle_tests_pass",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.7857432710006833,
+                "start": 1784640921.0867205,
+                "stop": 1784640921.873644,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_visible_and_hidden_mle_tests_pass():\n        exit_code = pytest.main(\n            [\n                \"/app/tests/test_mle.py\",\n                \"/tests/test_hidden_censored.py\",\n                \"-q\",\n            ]\n        )\n>       assert exit_code == 0\nE       assert <ExitCode.TESTS_FAILED: 1> == 0\n\n/tests/test_outputs.py:12: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

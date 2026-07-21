@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 1 item
+
+../tests/test_outputs.py .                                               [100%]
+
+==================================== PASSES ====================================
+____________________ test_visible_and_hidden_mle_tests_pass ____________________
+----------------------------- Captured stdout call -----------------------------
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+app/tests/test_mle.py::test_vectorized_mle_converges_for_regular_data[25]
+  /app/mine_rel_calc/mle.py:82: RuntimeWarning: overflow encountered in scalar power
+    z = x_beta / (eta**beta)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+53 passed, 1 warning in 0.70s
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_visible_and_hidden_mle_tests_pass
+============================== 1 passed in 0.77s ===============================

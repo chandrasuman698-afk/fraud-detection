@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 1 item
+
+../tests/test_outputs.py F                                               [100%]
+
+=================================== FAILURES ===================================
+____________________ test_visible_and_hidden_mle_tests_pass ____________________
+
+    def test_visible_and_hidden_mle_tests_pass():
+        exit_code = pytest.main(
+            [
+                "/app/tests/test_mle.py",
+                "/tests/test_hidden_censored.py",
+                "-q",
+            ]
+        )
+>       assert exit_code == 0
+E       assert <ExitCode.INTERRUPTED: 2> == 0
+
+/tests/test_outputs.py:12: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting app/tests/test_mle.py ____________________
+ImportError while importing test module '/app/tests/test_mle.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/chandra/Downloads/dynamo-a8ee482-debugging-and-repair-main/task/environment/data/tests/test_mle.py:6: in <module>
+    ???
+E   ModuleNotFoundError: No module named 'mine_rel_calc'
+________________ ERROR collecting tests/test_hidden_censored.py ________________
+ImportError while importing test module '/tests/test_hidden_censored.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_hidden_censored.py:4: in <module>
+    from mine_rel_calc.mle import fit_weibull_mle
+E   ModuleNotFoundError: No module named 'mine_rel_calc'
+=========================== short test summary info ============================
+ERROR tests/test_mle.py
+ERROR ../tests/test_hidden_censored.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.28s
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_visible_and_hidden_mle_tests_pass - ass...
+============================== 1 failed in 0.33s ===============================

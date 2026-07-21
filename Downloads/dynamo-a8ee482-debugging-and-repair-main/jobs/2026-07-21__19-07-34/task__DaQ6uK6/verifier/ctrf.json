@@ -1,0 +1,29 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784641059.798019,
+            "stop": 1784641060.5700815
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_visible_and_hidden_mle_tests_pass",
+                "status": "passed",
+                "duration": 0.7670282509989192,
+                "start": 1784641059.8027136,
+                "stop": 1784641060.5699413,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
